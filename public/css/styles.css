@@ -1,0 +1,710 @@
+/* =========================================
+   1. DESIGN TOKENS & RESET
+   ========================================= */
+:root {
+  /* Surfaces */
+  --bg-cream: #f8f2ea;
+  --bg-sand: #f4ece1;
+  --bg-white: #ffffff;
+  --bg-green: #224734;
+  --bg-green-dark: #193627;
+  --bg-espresso: #241914;
+
+  /* Accents & Craft Cards */
+  --accent-terracotta: #c8522d;
+  --accent-terracotta-hover: #b04422;
+  --accent-amber: #eeb012;
+  --accent-amber-soft: #f5dfb0;
+
+  /* Typography Colors */
+  --text-dark: #1d1b18;
+  --text-muted: #5c5750;
+  --text-light: #f8f2ea;
+  --text-light-muted: rgba(248, 242, 234, 0.78);
+
+  /* Borders & Shadows */
+  --border-subtle: rgba(29, 27, 24, 0.12);
+  --border-light: rgba(248, 242, 234, 0.2);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Layout */
+  --container-max: 1160px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* =========================================
+   2. BUTTONS & EYEBROWS
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  padding: 0.8rem 1.35rem;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent-terracotta);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-terracotta-hover);
+}
+
+.btn-sm {
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  background-color: var(--accent-amber-soft);
+  color: #7c4a03;
+}
+
+.eyebrow-light {
+  background-color: rgba(248, 242, 234, 0.12);
+  color: var(--accent-amber);
+}
+
+/* =========================================
+   3. HEADER / NAVIGATION
+   ========================================= */
+.site-header {
+  background-color: var(--bg-cream);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-dark);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.nav-links a:hover {
+  color: var(--text-dark);
+}
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+.section-cream {
+  background-color: var(--bg-cream);
+}
+
+.section-sand {
+  background-color: var(--bg-sand);
+}
+
+.section-white {
+  background-color: var(--bg-white);
+}
+
+.section-green {
+  background-color: var(--bg-green);
+  color: var(--text-light);
+}
+
+.hero {
+  padding: 4rem 0 4.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.accent-text {
+  color: var(--accent-terracotta);
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  max-width: 44ch;
+}
+
+/* Inline Waitlist Form (Hero) */
+.hero .waitlist-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  max-width: 460px;
+}
+
+.waitlist-form input[type="email"] {
+  flex: 1 1 220px;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-white);
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  outline: none;
+}
+
+.waitlist-form input[type="email"]:focus {
+  border-color: var(--accent-terracotta);
+}
+
+.form-note {
+  width: 100%;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.form-note-light {
+  color: var(--text-light-muted);
+}
+
+.form-status {
+  width: 100%;
+  font-size: 0.84rem;
+  font-weight: 500;
+  min-height: 1.2em;
+}
+
+.form-status.is-success {
+  color: #1f7a4c;
+}
+
+.section-green .form-status.is-success {
+  color: #8ee3b3;
+}
+
+.form-status.is-error {
+  color: #c93b2b;
+}
+
+.section-green .form-status.is-error {
+  color: #ffb4a9;
+}
+
+/* Hero Media Card */
+.hero-media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(29, 27, 24, 0.12);
+}
+
+.hero-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.media-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+}
+
+/* =========================================
+   5. DISCIPLINE STRIP
+   ========================================= */
+.disciplines {
+  background-color: var(--bg-cream);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.1rem 0;
+}
+
+.discipline-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  overflow-x: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   6. OPPORTUNITY SECTION (DARK GREEN)
+   ========================================= */
+.opportunity {
+  padding: 5rem 0;
+}
+
+.opportunity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.opportunity h2,
+.section-heading h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.opportunity-lead {
+  color: var(--text-light-muted);
+  max-width: 42ch;
+}
+
+.feature-stack {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.feature-item h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.feature-item p {
+  font-size: 0.92rem;
+  color: var(--text-light-muted);
+}
+
+/* =========================================
+   7. HOW IT WORKS (FOR CREATIVES / FOR CLIENTS)
+   ========================================= */
+.how-it-works {
+  padding: 5rem 0;
+}
+
+.section-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-header-split p {
+  max-width: 36ch;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.dual-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.role-card {
+  background-color: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.role-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.role-card--creative h3 {
+  color: var(--accent-terracotta);
+}
+
+.role-card--client h3 {
+  color: var(--bg-green);
+}
+
+.role-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.step-list {
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.step-badge {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.role-card--creative .step-badge {
+  background-color: var(--accent-terracotta);
+}
+
+.role-card--client .step-badge {
+  background-color: var(--bg-green);
+}
+
+.step-item h4 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.step-item p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   8. CRAFTS GRID (5 COLORED CARDS)
+   ========================================= */
+.crafts {
+  padding: 5rem 0;
+}
+
+.crafts-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.craft-card {
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.craft-card:hover {
+  transform: translateY(-4px);
+}
+
+.craft-card--terracotta {
+  background-color: var(--accent-terracotta);
+}
+
+.craft-card--green {
+  background-color: var(--bg-green);
+}
+
+.craft-card--amber {
+  background-color: var(--accent-amber);
+  color: var(--text-dark);
+}
+
+.craft-card--espresso {
+  background-color: var(--bg-espresso);
+}
+
+.craft-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.craft-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 0.4rem;
+}
+
+.craft-card span {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+/* =========================================
+   9. WHY AFRIKREATE (4 VALUE PILLARS)
+   ========================================= */
+.pillars {
+  padding: 5rem 0;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.pillar-item {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.15rem;
+}
+
+.pillar-num {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.65rem;
+}
+
+.pillar-item h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.pillar-item p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   10. BOTTOM WAITLIST CTA & FOOTER
+   ========================================= */
+.cta-banner {
+  padding: 5rem 0;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.cta-grid h2 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 0.85rem;
+}
+
+.cta-grid > div > p {
+  color: var(--text-light-muted);
+  max-width: 42ch;
+}
+
+.cta-banner .waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cta-form-heading {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.site-footer {
+  background-color: var(--bg-cream);
+  padding: 3.5rem 0 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.45rem;
+}
+
+.footer-col h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.footer-col a:hover {
+  color: var(--text-dark);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   11. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================= */
+@media (max-width: 960px) {
+  .hero-grid,
+  .opportunity-grid,
+  .dual-cards,
+  .cta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .crafts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-header-split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 2.75rem 0 3.25rem;
+  }
+
+  .hero .waitlist-form {
+    flex-direction: column;
+  }
+
+  .hero .waitlist-form .btn {
+    width: 100%;
+  }
+
+  .crafts-grid,
+  .pillars-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .craft-card {
+    min-height: 165px;
+  }
+}
