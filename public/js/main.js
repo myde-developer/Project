@@ -1,21 +1,4 @@
-const firebaseConfig = {
-  apiKey: "AIzaSyDuUZ6Rej3jeyuPIU-cFwASyfA_lujDWXA",
-  authDomain: "ff-tournament-a1cad.firebaseapp.com",
-  databaseURL: "https://ff-tournament-a1cad-default-rtdb.firebaseio.com",
-  projectId: "ff-tournament-a1cad",
-  storageBucket: "ff-tournament-a1cad.firebasestorage.app",
-  messagingSenderId: "997871905748",
-  appId: "1:997871905748:web:0025a7975618a1cac78441",
-  measurementId: "G-78PNX72RL2",
-};
-
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-
-function encodeEmailKey(email) {
-  return email.trim().toLowerCase().replace(/\./g, ",");
-}
-
+const API_BASE_URL = "https://project-8nwj.onrender.com";
 const forms = document.querySelectorAll(".waitlist-form");
 
 forms.forEach((form) => {
@@ -35,7 +18,7 @@ forms.forEach((form) => {
     statusEl.className = "form-status";
 
     try {
-      const response = await fetch("/api/waitlist", {
+      const response = await fetch(`${API_BASE_URL}/api/waitlist`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, source }),
